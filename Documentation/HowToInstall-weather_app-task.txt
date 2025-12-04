@@ -1,0 +1,38 @@
+#interesting
+
+## Start a shell
+cmd
+
+## start powershell
+powershell
+
+## the weather_app if you put it the suggested folder
+cd $HOME\projects\weather_app
+
+## deactivate the .venv if necessary
+deactivate
+
+## Clean Python Environment
+.\task.ps1 clean -NoPrompt
+
+## install python   Use 3.12 or 3.13 
+Automatically uses Admin privilage 
+
+.\task.ps1 install-python.ps1 -PyFullVer "3.12.10" -PyTag "3.12"
+.\task.ps1 install-python.ps1 -PyFullVer "3.13.10" -PyTag "3.13"
+.\task.ps1 install-python.ps1 -PyFullVer "3.14.1" -PyTag "3.14"
+
+## Setup the python environment using standard python  .venv  Use 3.12 or 3.13
+### Say we chose 3.13 above
+.\task.ps1 setup -PyVer 3.13
+
+## To activate manually later:
+.\.venv\Scripts\Activate.ps1
+
+## run the server
+.\task.ps1 run 
+
+# Open with a brower
+  http://localhost:8000/
+
+

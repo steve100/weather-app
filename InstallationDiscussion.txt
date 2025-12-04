@@ -1,0 +1,48 @@
+Overview
+See the Documentation directory for more information.
+
+Many of the helper scripts in this project are windows-centric.
+To help a windows user get running.
+
+It might have been better to install this on wsl or linux which would be nearly MACOS.
+However, then a system would have had to have wsl installed.
+
+It will run on Linux
+See the Dockerfile
+
+It should run on Mac
+
+One "easy" way to avoid all this installation is to run the docker container.
+That requires docker or another container host.
+See the HowToInstall docker .txt files.
+
+MAC OS has the extra concern that you may want to install "brew" to do all of this.
+
+1. Intall Git
+   This can be done from going to the site and downloading it.
+
+2. Install Python  - for now avoid Python 3.14.  It is too new.
+   This can be done from going to the site and downloading it.
+   Python  can be installed also  with uv or Ananaconda
+   Suggestion: Install 3.12 and 3.13 as mentioned in the other documentation.
+   
+
+3. Install Python virtual environment - choosing a Python
+   Increasingly a python user should NOT use the system Python
+    a. Modules needed to run your application  may cause system problems.
+    b. The application may need a different Python than the system Python
+
+   Unfortunatly there are several ways to install python.
+    a. Pure Python  on windows
+      that is what is documented here with the py.exe command.
+    b. Ananaconda (conda) python installer
+      increasingly less recommended
+    c.  UV python installer 
+        increasingly recommended
+
+4. Activate your Python virtual environment - usually
+   batch and bash :      .\.venv\Scripts\activate
+   powershell:           .\.venv\Scripts\activate.ps1
+
+5. Windows -- python or python3
+   Linux   -- python3 

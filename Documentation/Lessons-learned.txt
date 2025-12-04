@@ -1,0 +1,28 @@
+# This project follows a more modern "project centric" python directory structure.
+  It still is using a requirements.txt instead of a .toc file.
+
+# The docker file needed to install slightly differently for linux
+  it might just now run with wsl
+
+# ChatGPT origionally designed the container to run as root .. fixed that
+
+# ChatGPT was able to disern that one service does not have Raleigh,nc but does have Raleigh
+  so you will see it try a list in the weather.py
+
+# powershell .. facinating that it runs so well under linux in the container
+
+# I am concerned that the web version "got away" from being the cli version
+  now there are several five (5) .py files in ./app 
+
+# origionally wanted to have a tool call for LLM and then have the web page share code.
+  see other project
+
+# It might be bit difficult to install 
+  once installed - services are much easier to insta ll as containers.
+
+# Docker 
+  Where to put the container image?  
+  Do you just have someone build it?
+  I saved a .tar file for ease of use.
+
+

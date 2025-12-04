@@ -1,0 +1,141 @@
+# How to Install Windows Docker
+
+✅ 1. Check System Requirements
+Must-have
+
+Windows 11 64-bit (Pro, Home, Enterprise all OK)
+
+WSL2 enabled (recommended)
+
+Virtualization enabled in BIOS
+
+Intel: VT-x
+
+AMD: SVM
+
+Optional but recommended
+
+Hyper-V enabled (Pro/Enterprise) — not required for Home.
+
+✅ 2. Enable WSL2 (required)
+
+Run this once in an elevated PowerShell as Administrator:
+
+wsl --install
+
+
+Reboot when prompted.
+
+Check the version:
+
+wsl -l -v
+
+
+If Ubuntu isn’t installed:
+
+wsl --install -d Ubuntu
+
+✅ 3. Enable Virtualization in BIOS
+
+If virtualization is off, Docker Desktop cannot start and throws errors like:
+
+“Cannot find dockerDesktopLinuxEngine pipe”
+“WSL 2 backend not available”
+
+Go into BIOS → Advanced → CPU Configuration → turn on:
+
+Intel VT-x
+
+AMD SVM
+
+✅ 4. Download and Install Docker Desktop
+
+Download from the official page:
+
+👉 https://www.docker.com/products/docker-desktop/
+
+Run the installer and select:
+
+✔ Use WSL 2 backend
+✔ Add Docker to PATH
+
+During install it will create the Linux engine inside WSL2.
+
+✅ 5. Confirm Docker is Working
+
+Open PowerShell (not Admin):
+
+docker --version
+docker info
+
+
+Then run the hello-world container:
+
+docker run hello-world
+
+
+You should see the success message.
+
+🛠️ If you see this error:
+ERROR: error during connect:
+Head "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/_ping":
+open //./pipe/dockerDesktopLinuxEngine:
+The system cannot find the file specified.
+
+
+This means Docker Desktop did not start — usually because:
+
+WSL2 was not installed
+
+Virtualization is off
+
+Docker Desktop engine crashed
+
+Fix:
+
+Restart Docker Desktop
+
+Run:
+
+wsl --update
+wsl --shutdown
+
+
+Reboot Windows
+
+Start Docker Desktop again.
+
+🧪 Test port mapping after install
+docker run -p 8000:8000 nginx
+
+
+Browse to:
+
+http://localhost:8000
+
+🏷️ Optional: Use Docker inside WSL Ubuntu
+
+Open Ubuntu (WSL):
+
+docker ps
+
+
+If it returns a list, you are using Docker Desktop’s engine correctly from WSL.
+
+🧹 Completely Remove / Reinstall Docker Desktop
+
+If things get corrupted:
+
+Uninstall Docker Desktop
+
+Delete:
+
+%LOCALAPPDATA%\Docker
+%APPDATA%\Docker
+%LOCALAPPDATA%\Docker Desktop
+%USERPROFILE%\.docker
+
+
+Reinstall Docker Desktop
+
+Reboot

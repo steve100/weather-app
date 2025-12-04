@@ -1,0 +1,61 @@
+✅ Install Docker on macOS
+
+Docker provides an official Docker Desktop for Mac. Installation steps vary slightly depending on whether you have:
+
+Apple Silicon (M1 / M2 / M3 / M4)
+
+Intel Mac
+
+1. Download Docker Desktop
+
+Go to the official Docker download page:
+
+👉 https://www.docker.com/products/docker-desktop/
+
+Choose:
+
+“Mac with Apple Silicon”
+or
+
+“Mac with Intel Chip”
+
+If you’re unsure which you have, run:
+
+uname -m
+
+
+arm64 → Apple Silicon
+
+x86_64 → Intel Mac
+
+2. Install Docker Desktop
+
+Open the .dmg file you downloaded.
+
+Drag Docker.app to Applications.
+
+Open Docker.app.
+
+macOS will ask for permissions (networking, privileged helper tools). Accept them.
+
+Wait for the Docker whale icon 🐳 in the menu bar to show “Running”.
+
+3. Verify installation
+
+Open Terminal:
+
+docker --version
+docker run hello-world
+
+
+You should see a message that Docker is working.
+
+Optional: Faster VM backend (Apple Silicon)
+
+Docker Desktop uses Apple’s Virtualization Framework and runs very efficiently, but if you want better performance you can choose:
+
+Colima (fast, lightweight, open-source Docker replacement)
+
+Rancher Desktop
+
+If you want instructions for those, tell me and I’ll add them.

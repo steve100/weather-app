@@ -1,0 +1,123 @@
+
+# Use powershell
+powershell
+
+# make project for weather_app
+pull the files 
+
+mkdir $HOME/projects/weather_app 
+cd  $HOME/projects/weather_app 
+
+
+
+# Using Admin  - pick 3.12 or 3.13 .. maybe 3.14
+use $HOME as a user.
+
+cd  $HOME/projects/weather_app 
+
+.\install-python.ps1 -PyFullVer "3.12.10" -PyTag "3.12"
+.\install-python.ps1 -PyFullVer "3.13.10" -PyTag "3.13"
+.\install-python.ps1 -PyFullVer "3.14.1" -PyTag "3.14"
+
+
+
+# Then create and activate the virtual environment 
+.\setup.ps1 -PyVer 3.13
+
+
+Setup complete! Your environment is ready.
+
+# To activate manually later:
+    .\.venv\Scripts\Activate.ps1
+
+# For Production run the web server
+.\run_waitress.ps1
+INFO:waitress:Serving on http://0.0.0.0:8000
+
+# For Development run the web server (deprecated ..  use run.ps1)
+python .\run_dev.py
+* Running on http://127.0.0.1:5000
+
+# Restart using Waitress
+Usage:
+
+# Newer Run command -- runs run_dev.py -- checks the environment
+# default: .venv, port 8000
+.\run.ps1
+
+# custom port
+.\run.ps1 -Port 8080
+
+# custom venv path + port
+.\run.ps1 -VenvPath ".env310" -Port 9000
+
+
+# Clean the Python Virtual Environment
+# normal (asks for confirmation)
+.\clean.ps1
+
+# no confirmation
+.\clean.ps1 -NoPrompt
+
+# custom venv path
+.\clean.ps1 -VenvPath ".env310"
+
+
+# Run Dev - not really used this yet
+From the project root:
+
+.\run-dev.ps1
+
+
+If you ever use a different venv folder:
+
+.\run-dev.ps1 -VenvPath ".env310"
+
+
+## You now have:
+
+setup.ps1 → create venv + install deps
+
+run-dev.ps1 → dev server
+
+run.ps1 → Waitress / “prod” server
+
+clean.ps1 → nuke venv + caches
+
+If you want a single task.ps1 that routes .\task.ps1 setup|run|dev|clean, I can wire that up too.
+
+
+#now task.ps1
+🚀 Now you can do:
+Show help
+.\task.ps1 help
+
+Install Python - get an Administrator Window 
+.\task.ps1 install-python
+
+
+Run setup
+.\task.ps1 setup
+-PyVer 3.13
+
+Run dev server
+.\task.ps1 dev
+
+Run Waitress server .. optional port -Port 8000
+.\task.ps1 run 
+
+Clean environment
+.\task.ps1 clean -NoPrompt
+
+
+
+# ###################################
+# Docker
+## Rebuild & run
+# from project root
+docker build -t weather-app .
+
+# run
+docker run -p 8000:8000 -e PORT=8000 weather-app
+# or with a different port
+docker run -p 5005:5005 -e PORT=5005 weather-app
